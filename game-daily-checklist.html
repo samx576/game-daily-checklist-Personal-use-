@@ -1230,6 +1230,10 @@
     .task-section { background: color-mix(in srgb, var(--panel) 80%, transparent); padding: 12px; }
     .drag-handle { width: 24px; border: 0; background: transparent; opacity: .55; }
     .game-details { margin-top: 12px; }
+    .monthly-summary { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .monthly-summary strong { color: var(--text); }
+    .monthly-summary .soon { color: var(--warn); font-weight: 800; }
+    .monthly-summary .expired { color: var(--danger); font-weight: 800; }
     .game-details > summary { cursor: pointer; color: var(--muted); font-size: 12px; width: fit-content; padding: 6px 0; }
     .row-actions { position: relative; display: block; }
     .row-actions > summary { list-style: none; cursor: pointer; }
@@ -1556,7 +1560,7 @@
     const THEME_VISIBILITY_KEY = "game-daily-checklist-theme-visibility-v1";
     const THEME_TONE_KEY = "game-daily-checklist-theme-tone-v1";
     const SYNC_FILE = "game-daily-checklist-data.json";
-    const APP_VERSION = "v1.25.0";
+    const APP_VERSION = "v1.25.1";
     let syncQueue = Promise.resolve();
     let localRevision = 0;
     const DIRTY_KEY = "game-daily-checklist-unsynced-v1";
@@ -2098,12 +2102,15 @@
     }
 
 
+    function monthlyCardSummary(game) {
+      if (!game.hasMonthlyCard && !game.monthlyCardEndDate) return "";
+      const remain = daysUntil(game.monthlyCardEndDate);
+      return `<div class="monthly-summary"><strong>月卡：</strong>${remain ? statusSpan(remain, dayStatusClass(game.monthlyCardEndDate)) : "未填到期日"}</div>`;
+    }
+
+
     function infoLines(game) {
       const lines = [];
-      if (game.hasMonthlyCard || game.monthlyCardEndDate) {
-        const remain = daysUntil(game.monthlyCardEndDate);
-        lines.push(`<div><strong>月卡：</strong>${remain ? statusSpan(remain, dayStatusClass(game.monthlyCardEndDate)) : "未填到期日"}</div>`);
-      }
       if (game.versionName || game.versionEndDate) {
         const left = game.versionName ? escapeHtml(game.versionName) : "未填版本";
         const remain = daysUntil(game.versionEndDate);
@@ -2663,6 +2670,7 @@
                 ${renderTaskSection(game, "weekly")}
                 ${hasAnyTask(game) ? "" : `<div class="tasks">沒有填任務內容</div>`}
               </div>
+              ${monthlyCardSummary(game)}
               <details class="game-details"><summary>遊戲詳情與本週紀錄</summary>
               ${infoLines(game)}
               ${tracksActivity(game) ? `
