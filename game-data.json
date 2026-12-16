@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:29:21.027Z",
+  "updatedAt": "2026-12-16T11:42:42.861Z",
   "note": "這份資料由 GitHub Actions 自動更新。原神目前嘗試從 BWIKI 卡池計時器抓取。",
   "games": [
     {
@@ -8,11 +8,11 @@
         "Genshin Impact",
         "Genshin"
       ],
-      "versionName": "7.2下半",
+      "versionName": "7.3上半",
       "versionEndDate": "",
-      "bannerName": "7.2下半：瓦雷莎 / 恰斯卡 / 希诺宁 / 基尼奇 / 玛拉妮 / 莉奈娅 / 兹白 / 凝光 / 爱诺 / 叶洛亚 / 溢彩心念 / 星鹫赤羽 / 岩峰巡歌 / 山王长牙 / 冲浪时光 / 霜结的誓金枝 / 朏魄含光 / 缀花之翎 / 乘浪的回旋 / 镇山之钉 / 硕果钩 / 弥坚骨 / 昭心 / 西风长枪 / 祭礼剑 / 测距规 / 便携动力锯",
-      "bannerEndDate": "2026-12-16",
-      "bannerEndTime": "09:29",
+      "bannerName": "7.3上半：安娜丝塔夏 / 达妮卡 / 阿罗夏 / 莱依拉 / 砂糖 / 春潮 / 银昼 / 柔风游弦 / 祭礼残章 / 西风长枪 / 雨裁 / 匣里龙吟",
+      "bannerEndDate": "2027-01-06",
+      "bannerEndTime": "04:42",
       "versionEventDone": false
     },
     {
